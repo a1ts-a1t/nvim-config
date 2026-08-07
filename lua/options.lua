@@ -7,8 +7,12 @@ vim.opt.termguicolors = true
 
 vim.g.mapleader = ";"
 
-vim.diagnostic.config({ virtual_text = true })
+vim.diagnostic.config({
+    virtual_text = false,
+    signs = true,
+    underline = true,
+})
 
-vim.cmd[[set completeopt+=menuone,noselect,popup]]
+vim.opt.completeopt:append({ "menuone", "noselect", "popup" })
 vim.o.winborder = "single"
 

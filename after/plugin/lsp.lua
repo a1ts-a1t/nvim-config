@@ -1,13 +1,3 @@
-vim.lsp.config('rust_analyzer', {
-    settings = {
-        ['rust_analyzer'] = {
-            diagnostics = {
-                enable = false;
-            },
-        },
-    },
-})
-
 vim.lsp.config('ts_ls', {
     before_init = function(init_params, config)
         local root = config.root_dir
@@ -34,21 +24,21 @@ vim.api.nvim_create_autocmd('LspAttach', {
     callback = function(args)
         local client = assert(vim.lsp.get_client_by_id(args.data.client_id))
 
-        vim.keymap.set('n', 'grr', require('telescope.builtin').lsp_references, {
-            buffer = bufnr,
+        vim.keymap.set('n', 'grr', function()
+            require('telescope.builtin').lsp_references()
+        end, {
+            buffer = args.buf,
             noremap = true,
             silent = true,
             nowait = true,
+            desc = 'Show References',
         })
 
         if client:supports_method('textDocument/publishDiagnostics') then
-            vim.diagnostic.config({
-                virtual_text = false,
-                signs = true,
-                underline = true,
+            vim.keymap.set('n', '?', vim.diagnostic.open_float, {
+                buffer = args.buf,
+                desc = 'Show Diagnostics',
             })
-
-            vim.keymap.set("n", "?", vim.diagnostic.open_float, { desc = "Show diagnostics" })
         end
     end,
 })
