@@ -3,7 +3,6 @@ return {
         "nvim-tree/nvim-tree.lua",
         lazy = false,
         dependencies = {
-            "nvim-web-devicons",
             "nvim-tree/nvim-web-devicons",
         },
         config = function () 
@@ -44,21 +43,23 @@ return {
             "nvim-telescope/telescope-symbols.nvim",
             "nvim-lua/plenary.nvim",
         },
-        config = function() require("telescope") end,
         keys = {
             {
                 "<leader>grep",
                 function() require("telescope.builtin").live_grep({ search = "" }) end,
                 mode = { "n" },
+                desc = "Grep All Files",
             },
             {
                 "<leader>grep",
-                function() require("telescope.builtin") end,
+                -- grep_string picks up the visual selection on its own
+                function() require("telescope.builtin").grep_string() end,
                 mode = { "v" },
+                desc = "Grep Selected Text",
             },
             {
                 "<leader>find",
-                function() 
+                function()
                     local git_dir = vim.fn.finddir('.git', vim.fn.getcwd() .. ';')
 
                     if git_dir ~= '' then
@@ -72,6 +73,7 @@ return {
                     require("telescope.builtin").find_files()
                 end,
                 mode = { "n" },
+                desc = "Find File by Name",
             },
         },
     },
