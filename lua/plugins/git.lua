@@ -21,5 +21,18 @@ return {
         keys = {
             { "<leader>git", "<cmd>Neogit<cr>", desc = "Show Neogit UI" }
         }
-    }
+    },
+    {
+        "lewis6991/gitsigns.nvim",
+        event = { "BufReadPre", "BufNewFile" },
+        opts = {
+            -- buffer-local so the mapping only exists in tracked files
+            on_attach = function(bufnr)
+                vim.keymap.set("n", "<leader>blame", require("gitsigns").blame_line, {
+                    buffer = bufnr,
+                    desc = "Blame Line",
+                })
+            end,
+        },
+    },
 }
