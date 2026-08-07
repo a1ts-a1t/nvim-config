@@ -12,7 +12,9 @@ tbh i'm totally unsure about the version numbers, except that `neovim` needs to 
 ## gotchas
 
 - only a few languages are configured for the lsp. add more if you want more
-- there's a bug where opening a file in a subdirectory takes two key presses. idk
+- in nvim-tree, opening a file inside a collapsed directory takes two `<CR>`s: the
+  first expands the directory, the second opens the file. not a bug, that's just how
+  the tree works. use `;find` to jump straight to a file in one go
 
 ## commands
 
@@ -21,7 +23,9 @@ most of these are defaults. i'm just forgetful
 - `jk` (at the same time) to escape
 - `;touch` to create a new file
 - `;find` to find file by name
-- `;grep` to grep all files
+- `;grep` to grep all files (or the selection, from visual mode)
+- `;git` to open the neogit ui
+- `;blame` to blame the current line
 - `gcc` to toggle comment on a line
 - `gra` to get code actions
 - `grr` to get references
