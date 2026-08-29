@@ -21,11 +21,6 @@ tbh i'm totally unsure about the version numbers, except that `neovim` needs to 
 most of these are defaults. i'm just forgetful
 
 - `jk` (at the same time) to escape
-- `;touch` to create a new file
-- `;find` to find file by name
-- `;grep` to grep all files (or the selection, from visual mode)
-- `;git` to open the neogit ui
-- `;blame` to blame the current line
 - `gcc` to toggle comment on a line
 - `gra` to get code actions
 - `grr` to get references
@@ -34,3 +29,13 @@ most of these are defaults. i'm just forgetful
 - `<C-Space>` to manually start code completion
 - `<C-N>`/`<C-P>` to go to next/previous in code completion
 - `?` to show diagnostics
+- `za` to toggle folds
+
+and a couple silly ones
+
+- `;touch` to create a new file
+- `;find` to find file by name
+- `;grep` to grep all files (or the selection, from visual mode)
+- `;git` to open the neogit ui
+- `;blame` to blame the current line
+- `;diff` to see the git diff of the current hunk

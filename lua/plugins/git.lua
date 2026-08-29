@@ -26,11 +26,25 @@ return {
         "lewis6991/gitsigns.nvim",
         event = { "BufReadPre", "BufNewFile" },
         opts = {
-            -- buffer-local so the mapping only exists in tracked files
             on_attach = function(bufnr)
-                vim.keymap.set("n", "<leader>blame", require("gitsigns").blame_line, {
+                vim.keymap.set("n", "<leader>diff", function()
+                    local popup = require("gitsigns.popup")
+
+                    if popup.is_open("hunk") then
+                        popup.close("hunk")
+                    else
+                        require("gitsigns").preview_hunk()
+                    end
+                end, {
                     buffer = bufnr,
-                    desc = "Blame Line",
+                    desc = "Toggle Hunk Preview",
+                })
+
+                vim.keymap.set("n", "<esc>", function()
+                    require("gitsigns.popup").close("hunk")
+                end, {
+                    buffer = bufnr,
+                    desc = "Close Hunk Preview",
                 })
             end,
         },

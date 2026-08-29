@@ -32,6 +32,14 @@ return {
         config = function ()
             require("lualine").setup({
                 extensions = { "nvim-tree", "lazy" },
+                sections = {
+                  lualine_a = {'mode'},
+                  lualine_b = {'branch', 'diff', 'diagnostics'},
+                  lualine_c = {'filename'},
+                  lualine_x = {'filetype', 'lsp_status'},
+                  lualine_y = {'progress'},
+                  lualine_z = {'location'}
+                },
             })
         end,
     },
