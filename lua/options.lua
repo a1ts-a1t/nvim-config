@@ -9,11 +9,10 @@ vim.opt.foldlevelstart = 99
 vim.g.mapleader = ";"
 
 vim.diagnostic.config({
-    virtual_text = false,
-    signs = true,
-    underline = true,
+  virtual_text = false,
+  signs = true,
+  underline = true,
 })
 
 vim.opt.completeopt:append({ "menuone", "noselect", "popup" })
 vim.o.winborder = "single"
-
