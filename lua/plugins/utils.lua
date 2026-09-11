@@ -1,3 +1,20 @@
+local closers = { ")", "]", "}", '"', "'", "`" }
+
+local function hop_over_closer(forward)
+  local mode = vim.api.nvim_get_mode().mode
+  if mode ~= "i" and mode ~= "s" then
+    return nil
+  end
+
+  local line, col = vim.fn.getline("."), vim.fn.col(".")
+  local char = forward and line:sub(col, col) or line:sub(col - 1, col - 1)
+
+  if vim.tbl_contains(closers, char) then
+    local key = forward and "<Right>" or "<Left>"
+    return vim.api.nvim_replace_termcodes(key, true, true, true)
+  end
+end
+
 return {
   {
     "nvim-tree/nvim-tree.lua",
@@ -111,6 +128,20 @@ return {
       keymap = {
         preset = "enter",
         ["<C-y>"] = { "accept", "fallback" },
+        ["<Tab>"] = {
+          "snippet_forward",
+          function()
+            return hop_over_closer(true)
+          end,
+          "fallback",
+        },
+        ["<S-Tab>"] = {
+          "snippet_backward",
+          function()
+            return hop_over_closer(false)
+          end,
+          "fallback",
+        },
       },
       appearance = {
         highlight_ns = vim.api.nvim_create_namespace("blink_cmp"),
