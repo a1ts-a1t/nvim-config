@@ -152,7 +152,11 @@ return {
         default = { "lsp", "path", "snippets", "buffer" },
       },
       cmdline = {
-        keymap = { preset = "inherit" },
+        keymap = {
+          preset = "inherit",
+          ["<Tab>"] = { "show", "select_next" },
+          ["<S-Tab>"] = { "select_prev" },
+        },
         completion = { menu = { auto_show = false } },
       },
       completion = {

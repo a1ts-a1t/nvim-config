@@ -40,4 +40,11 @@ return {
       })
     end,
   },
+  {
+    "3rd/image.nvim",
+    build = false, -- uses the ImageMagick CLI processor, no rock to build
+    opts = {
+      processor = "magick_cli",
+    },
+  },
 }

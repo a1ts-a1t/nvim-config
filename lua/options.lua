@@ -7,6 +7,9 @@ vim.opt.expandtab = true
 vim.opt.foldmethod = "expr"
 vim.opt.foldexpr = "v:lua.vim.treesitter.foldexpr()"
 vim.opt.foldlevelstart = 99
+vim.opt.autoread = true
+vim.opt.updatetime = 250
+
 vim.g.mapleader = ";"
 
 vim.diagnostic.config({
