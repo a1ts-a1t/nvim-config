@@ -30,6 +30,8 @@ most of these are defaults. i'm just forgetful
 - `<C-N>`/`<C-P>` to go to next/previous in code completion
 - `?` to show diagnostics
 - `za` to toggle folds
+- `m[a-zA-Z]` to create a mark (remember global marks must be `[A-Z]`)
+- `'[a-zA-Z]` to jump to a mark
 
 and a couple silly ones
 
@@ -39,3 +41,4 @@ and a couple silly ones
 - `;git` to open the neogit ui
 - `;blame` to blame the current line
 - `;diff` to see the git diff of the current hunk
+- `;marks` to see all marks

@@ -20,6 +20,11 @@ return {
     end,
   },
   {
+    "chentoast/marks.nvim",
+    event = "VeryLazy",
+    opts = {},
+  },
+  {
     "romainl/vim-cool",
     lazy = false,
   },
