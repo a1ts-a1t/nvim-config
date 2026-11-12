@@ -119,15 +119,22 @@ return {
           width = 30,
         },
         renderer = {
-          group_empty = true,
+          group_empty = false,
         },
         filters = {
           dotfiles = false,
         },
         update_focused_file = {
           enable = true,
-          update_root = true,
+          update_root = false,
         },
+        on_attach = function(bufnr)
+          local api = require("nvim-tree.api")
+          api.map.on_attach.default(bufnr)
+
+          -- disable nvim tree cd
+          vim.keymap.set("n", "<C-]>", "<Nop>", { buffer = bufnr })
+        end,
       })
     end,
     keys = {
