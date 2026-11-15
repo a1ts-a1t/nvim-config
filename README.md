@@ -32,6 +32,8 @@ most of these are defaults. i'm just forgetful
 - `za` to toggle folds
 - `m[a-zA-Z]` to create a mark (remember global marks must be `[A-Z]`)
 - `'[a-zA-Z]` to jump to a mark
+- `dm[a-zA-Z]` to delete a mark
+- `]d`/`[d` to jump to next/previous diagnostic
 
 and a couple silly ones
 

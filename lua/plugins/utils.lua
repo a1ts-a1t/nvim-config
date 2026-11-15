@@ -26,8 +26,16 @@ local function marks_picker(opts)
   local candidates = {}
   local seen = {}
 
+  local git_dir = vim.fn.finddir(".git", vim.fn.getcwd() .. ";")
+  local root = git_dir ~= "" and vim.fn.fnamemodify(git_dir, ":h") or vim.fn.getcwd()
+  root = vim.fn.fnamemodify(root, ":p"):gsub("/+$", "") .. "/"
+
   local function add(char, buf, file, lnum, col)
     if seen[char] then
+      return
+    end
+    -- skip marks outside the project (and unnamed buffers)
+    if file == "" or vim.fn.fnamemodify(file, ":p"):sub(1, #root) ~= root then
       return
     end
     seen[char] = true
