@@ -1,8 +1,13 @@
 vim.lsp.config("rust_analyzer", {
   settings = {
-    ["rust_analyzer"] = { diagnostics = {
-      enable = false,
-    } },
+    ["rust-analyzer"] = {
+      cargo = {
+        features = "all",
+      },
+      diagnostics = {
+        enable = true,
+      },
+    },
   },
 })
 

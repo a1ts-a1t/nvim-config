@@ -118,7 +118,6 @@ return {
     config = function()
       vim.g.loaded_netrw = 1
       vim.g.loaded_netrwPlugin = 1
-
       require("nvim-tree").setup({
         sort = {
           sorter = "case_sensitive",
@@ -197,6 +196,14 @@ return {
         end,
         mode = { "n" },
         desc = "Find File by Name",
+      },
+      {
+        "<leader>ls",
+        function()
+          require("telescope.builtin").buffers()
+        end,
+        mode = { "n" },
+        desc = "Search Open Buffers",
       },
       {
         "<leader>marks",
