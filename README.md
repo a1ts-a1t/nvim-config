@@ -34,6 +34,7 @@ most of these are defaults. i'm just forgetful
 - `'[a-zA-Z]` to jump to a mark
 - `dm[a-zA-Z]` to delete a mark
 - `]d`/`[d` to jump to next/previous diagnostic
+- `]h`/`[h` to jump to next/previous diff hunk
 
 and a couple silly ones
 

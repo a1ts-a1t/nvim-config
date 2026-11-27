@@ -27,6 +27,17 @@ return {
     event = { "BufReadPre", "BufNewFile" },
     opts = {
       on_attach = function(bufnr)
+        local gs = require("gitsigns")
+
+        vim.keymap.set("n", "]h", gs.next_hunk, {
+          buffer = bufnr,
+          desc = "Next Hunk",
+        })
+        vim.keymap.set("n", "[h", gs.prev_hunk, {
+          buffer = bufnr,
+          desc = "Previous Hunk",
+        })
+
         vim.keymap.set("n", "<leader>diff", function()
           local popup = require("gitsigns.popup")
 

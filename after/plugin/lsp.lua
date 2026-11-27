@@ -87,6 +87,15 @@ vim.api.nvim_create_autocmd("LspAttach", {
       desc = "Show References",
     })
 
+    if client:supports_method("textDocument/formatting") then
+      vim.api.nvim_create_autocmd("BufWritePre", {
+        buffer = args.buf,
+        callback = function()
+          vim.lsp.buf.format({ bufnr = args.buf, async = false })
+        end,
+      })
+    end
+
     -- use LSP for folds (as opposed to treesitter)
     if client:supports_method("textDocument/foldingRange") then
       vim.wo[0][0].foldexpr = "v:lua.vim.lsp.foldexpr()"
